@@ -1,0 +1,22 @@
+[
+  {
+    "name": "rudra niloy",
+    "email": "rudraniloy8828@gmail.com",
+    "phone": "012233456",
+    "password": "$2a$10$qvOcqg5P7BskgVe3btqiROJXtVfcvsOe3EwXrDsOjedeq8lOwdIL6",
+    "role": "citizen",
+    "district": "Feni",
+    "address": "patiya",
+    "isVerified": true,
+    "currentLocation": {
+      "lat": 23.8103,
+      "lng": 90.4125
+    },
+    "emergencyContact": {
+      "name": "Family Emergency Contact",
+      "phone": "+880 1800-000000",
+      "relation": "Family"
+    },
+    "id": "usr-1795157531229"
+  }
+]
