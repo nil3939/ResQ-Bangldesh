@@ -394,7 +394,7 @@ export default function SafetyBoardPage() {
                     onClick={() => setCheckInDistrictFilter(dist)}
                     className={`px-3 py-1 rounded-full whitespace-nowrap font-medium transition ${
                       checkInDistrictFilter === dist
-                        ? 'bg-[#003d29] text-white'
+                        ? 'bg-[#527563] text-white'
                         : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                     }`}
                   >

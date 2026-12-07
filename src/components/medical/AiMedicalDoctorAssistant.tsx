@@ -605,46 +605,49 @@ export default function AiMedicalDoctorAssistant() {
   };
 
   const triageBadge = (tag?: string) => {
-    if (tag === 'CRITICAL_RED') return 'bg-red-600 text-white animate-pulse';
-    if (tag === 'URGENT_YELLOW') return 'bg-amber-100 text-amber-800 border border-amber-300';
-    return 'bg-emerald-100 text-emerald-800 border border-emerald-300';
+    if (tag === 'CRITICAL_RED') return 'bg-[#FCECEB] text-[#B8433B] border border-[#F2C6C3]';
+    if (tag === 'URGENT_YELLOW') return 'bg-[#FBF3E4] text-[#9E6B1E] border border-[#EBD5B0]';
+    return 'bg-[#EBF3ED] text-[#3F6B4E] border border-[#CBE0D1]';
   };
 
   return (
-    <div className="bg-white border border-slate-200 rounded-3xl shadow-xl overflow-hidden max-w-4xl mx-auto font-sans">
+    <div className="bg-white border border-[#E9E6DE] rounded-2xl shadow-card overflow-hidden max-w-4xl mx-auto font-sans">
       {/* Top Banner Disclaimer */}
-      <div className="bg-red-600 text-white text-xs px-4 py-2 flex items-center justify-between font-bold">
+      <div className="bg-[#FCECEB] text-[#8E2F29] border-b border-[#F2C6C3] text-xs px-4 py-2.5 flex items-center justify-between gap-3 font-semibold">
         <div className="flex items-center gap-2">
-          <AlertTriangle className="w-4 h-4 shrink-0" />
+          <AlertTriangle className="w-4 h-4 text-[#D85B52] shrink-0" />
           <span>SAFETY RULE: AI provides emergency first-aid advice only. NO MEDICINE SHOULD BE GIVEN WITHOUT A CERTIFIED DOCTOR’S PERMISSION.</span>
         </div>
-        <a href="tel:999" className="px-2.5 py-1 bg-white text-red-700 rounded-lg text-[10px] font-black uppercase hover:bg-slate-100 transition">
+        <a
+          href="tel:999"
+          className="px-2.5 py-1 bg-[#D85B52] hover:bg-[#C24A41] text-white rounded-lg text-[11px] font-semibold shrink-0 transition-colors"
+        >
           Call 999
         </a>
       </div>
 
       {/* Header */}
-      <div className="bg-slate-900 text-white p-5 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-amber-500 rounded-2xl flex items-center justify-center text-slate-900 shadow-md">
-            <Stethoscope className="w-6 h-6" />
+      <div className="bg-[#FAF8F4] border-b border-[#E9E6DE] p-5 flex items-center justify-between">
+        <div className="flex items-center gap-3.5">
+          <div className="w-10 h-10 bg-[#E8EFE7] border border-[#D4E0D2] rounded-xl flex items-center justify-center text-[#527563]">
+            <Stethoscope className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-bold text-base text-white flex items-center gap-2">
-              <span>24/7 AI Medical Advisor & Tele-Triage Assistant</span>
-              <span className="px-2 py-0.5 bg-emerald-500/20 text-emerald-400 border border-emerald-400/30 text-[10px] rounded-full">
+            <h3 className="font-bold text-base text-[#24352F] flex flex-wrap items-center gap-2">
+              <span>24/7 AI Medical Advisor &amp; Tele-Triage Assistant</span>
+              <span className="px-2 py-0.5 bg-[#EBF3ED] text-[#3F6B4E] border border-[#CBE0D1] text-[10px] font-semibold rounded-md">
                 Real-Time Agent
               </span>
             </h3>
-            <p className="text-xs text-slate-400">Banglish & English Supported Medical Topic Diagnostic Engine</p>
+            <p className="text-xs text-[#636E66] mt-0.5">Banglish &amp; English Supported Medical Topic Diagnostic Engine</p>
           </div>
         </div>
       </div>
 
       {/* Quick Topic Presets */}
-      <div className="bg-slate-50 p-4 border-b border-slate-200">
-        <div className="text-[11px] font-bold text-slate-500 mb-2 uppercase tracking-wider flex items-center gap-1">
-          <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+      <div className="bg-[#F4F1EA]/70 p-4 border-b border-[#E9E6DE]">
+        <div className="text-[11px] font-semibold text-[#636E66] mb-2 uppercase tracking-wider flex items-center gap-1.5">
+          <Sparkles className="w-3.5 h-3.5 text-[#527563]" />
           <span>Select Any Emergency Medical Topic:</span>
         </div>
         <div className="flex items-center gap-2 overflow-x-auto pb-1">
@@ -652,7 +655,7 @@ export default function AiMedicalDoctorAssistant() {
             <button
               key={idx}
               onClick={() => handleSendMessage(preset.query)}
-              className="px-3 py-1.5 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 hover:text-slate-900 text-xs font-bold rounded-xl whitespace-nowrap shadow-2xs transition"
+              className="px-3 py-1.5 bg-white hover:bg-[#E8EFE7] border border-[#E9E6DE] hover:border-[#A7B9A5] text-[#24352F] text-xs font-medium rounded-xl whitespace-nowrap transition-colors"
             >
               {preset.label}
             </button>
@@ -661,11 +664,11 @@ export default function AiMedicalDoctorAssistant() {
       </div>
 
       {/* Chat Messages Area */}
-      <div className="p-6 space-y-5 max-h-[460px] overflow-y-auto bg-slate-50/50">
+      <div className="p-5 sm:p-6 space-y-5 max-h-[460px] overflow-y-auto bg-[#FAF8F4]/60">
         {messages.map(msg => (
           <div key={msg.id} className={`flex gap-3 ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
             {msg.sender === 'ai' && (
-              <div className="w-8 h-8 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center shrink-0 mt-1 shadow-sm">
+              <div className="w-8 h-8 rounded-xl bg-[#E8EFE7] border border-[#D4E0D2] text-[#527563] flex items-center justify-center shrink-0 mt-1">
                 <Bot className="w-4 h-4" />
               </div>
             )}
@@ -674,12 +677,12 @@ export default function AiMedicalDoctorAssistant() {
               <div
                 className={`p-4 rounded-2xl text-xs leading-relaxed inline-block ${
                   msg.sender === 'user'
-                    ? 'bg-amber-500 text-white font-medium rounded-tr-none shadow-sm'
-                    : 'bg-white border border-slate-200 text-slate-900 rounded-tl-none shadow-sm'
+                    ? 'bg-[#527563] text-white font-medium rounded-tr-sm shadow-xs'
+                    : 'bg-white border border-[#E9E6DE] text-[#24352F] rounded-tl-sm shadow-xs'
                 }`}
               >
                 {msg.sender === 'ai' && msg.topicLabel && (
-                  <div className="text-[10px] font-black text-amber-600 uppercase tracking-wider mb-1">
+                  <div className="text-[10px] font-bold text-[#527563] uppercase tracking-wider mb-1">
                     [{msg.topicLabel}]
                   </div>
                 )}
@@ -691,31 +694,31 @@ export default function AiMedicalDoctorAssistant() {
                 <div className="space-y-3 text-left">
                   {msg.triageTag && (
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-bold text-slate-400">Assigned Triage Priority:</span>
-                      <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black ${triageBadge(msg.triageTag)}`}>
+                      <span className="text-[11px] font-medium text-[#778078]">Assigned Triage Priority:</span>
+                      <span className={`px-2.5 py-0.5 rounded-lg text-[10px] font-semibold ${triageBadge(msg.triageTag)}`}>
                         {msg.triageTag.replace(/_/g, ' ')}
                       </span>
                     </div>
                   )}
 
                   {msg.warningMessage && (
-                    <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-800 flex items-start gap-2">
-                      <ShieldAlert className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
-                      <span className="font-bold">{msg.warningMessage}</span>
+                    <div className="p-3 bg-[#FCECEB] border border-[#F2C6C3] rounded-xl text-xs text-[#8E2F29] flex items-start gap-2">
+                      <ShieldAlert className="w-4 h-4 text-[#D85B52] shrink-0 mt-0.5" />
+                      <span className="font-semibold">{msg.warningMessage}</span>
                     </div>
                   )}
 
                   {/* Step-by-Step First Aid List */}
                   {msg.firstAidSteps && msg.firstAidSteps.length > 0 && (
-                    <div className="bg-slate-100 border border-slate-200 rounded-xl p-3.5 space-y-2">
-                      <div className="text-[11px] font-bold text-slate-900 flex items-center gap-1.5 border-b border-slate-200 pb-1.5">
-                        <Activity className="w-4 h-4 text-blue-600" />
+                    <div className="bg-[#F4F1EA] border border-[#E9E6DE] rounded-xl p-3.5 space-y-2">
+                      <div className="text-[11px] font-semibold text-[#24352F] flex items-center gap-1.5 border-b border-[#E9E6DE] pb-1.5">
+                        <Activity className="w-4 h-4 text-[#527563]" />
                         <span>Step-by-Step Emergency First-Aid Actions:</span>
                       </div>
-                      <ol className="list-decimal list-inside space-y-1 text-xs text-slate-700">
+                      <ol className="list-decimal list-inside space-y-1 text-xs text-[#636E66]">
                         {msg.firstAidSteps.map((step, sIdx) => (
                           <li key={sIdx} className="leading-relaxed">
-                            <span className="font-medium text-slate-900">{step}</span>
+                            <span className="font-medium text-[#24352F]">{step}</span>
                           </li>
                         ))}
                       </ol>
@@ -724,31 +727,31 @@ export default function AiMedicalDoctorAssistant() {
 
                   {/* Prescriptions with Doctor Permission Mandate Badge */}
                   {msg.prescriptions && msg.prescriptions.length > 0 && (
-                    <div className="bg-white border border-purple-200 rounded-xl p-3.5 space-y-2.5 shadow-2xs">
-                      <div className="text-[11px] font-bold text-purple-900 flex items-center justify-between border-b border-purple-100 pb-2">
+                    <div className="bg-white border border-[#E9E6DE] rounded-xl p-3.5 space-y-2.5">
+                      <div className="text-[11px] font-semibold text-[#24352F] flex flex-wrap items-center justify-between gap-2 border-b border-[#E9E6DE] pb-2">
                         <div className="flex items-center gap-1.5">
-                          <Pill className="w-4 h-4 text-purple-600" />
+                          <Pill className="w-4 h-4 text-[#527563]" />
                           <span>Suggested Clinical Medicines (For Physician Review):</span>
                         </div>
-                        <span className="px-2 py-0.5 bg-red-100 text-red-700 font-black text-[9px] rounded-full border border-red-200 flex items-center gap-1">
-                          <Lock className="w-3 h-3 text-red-600" />
+                        <span className="px-2 py-0.5 bg-[#FCECEB] text-[#B8433B] font-semibold text-[10px] rounded-md border border-[#F2C6C3] flex items-center gap-1">
+                          <Lock className="w-3 h-3 text-[#D85B52]" />
                           Doctor Approval Required
                         </span>
                       </div>
 
                       <div className="space-y-2">
                         {msg.prescriptions.map((rx, rIdx) => (
-                          <div key={rIdx} className="bg-purple-50/50 p-2.5 rounded-lg border border-purple-100 text-xs">
-                            <div className="font-bold text-purple-900 flex items-center justify-between">
+                          <div key={rIdx} className="bg-[#FAF8F4] p-3 rounded-lg border border-[#E9E6DE] text-xs">
+                            <div className="font-semibold text-[#24352F] flex items-center justify-between gap-2">
                               <span>{rx.medicineName}</span>
-                              <span className="text-[10px] bg-purple-200/60 text-purple-900 px-2 py-0.5 rounded-full font-bold">
+                              <span className="text-[10px] bg-[#E8EFE7] text-[#24352F] px-2 py-0.5 rounded-md font-semibold">
                                 {rx.dosage}
                               </span>
                             </div>
-                            <p className="text-slate-600 text-[11px] mt-1">{rx.instructions}</p>
-                            <div className="mt-1.5 pt-1 border-t border-purple-100 text-[10px] text-red-600 font-bold flex items-center gap-1">
-                              <UserCheck className="w-3 h-3 text-red-600" />
-                              <span>Must be approved & prescribed by a certified doctor before administration.</span>
+                            <p className="text-[#636E66] text-[11px] mt-1">{rx.instructions}</p>
+                            <div className="mt-2 pt-1.5 border-t border-[#E9E6DE] text-[10px] text-[#B8433B] font-semibold flex items-center gap-1">
+                              <UserCheck className="w-3 h-3 text-[#D85B52]" />
+                              <span>Must be approved &amp; prescribed by a certified doctor before administration.</span>
                             </div>
                           </div>
                         ))}
@@ -758,11 +761,11 @@ export default function AiMedicalDoctorAssistant() {
                 </div>
               )}
 
-              <div className="text-[10px] text-slate-400 px-1">{msg.timestamp}</div>
+              <div className="text-[10px] text-[#778078] px-1">{msg.timestamp}</div>
             </div>
 
             {msg.sender === 'user' && (
-              <div className="w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 mt-1 shadow-sm">
+              <div className="w-8 h-8 rounded-xl bg-[#527563] text-white flex items-center justify-center shrink-0 mt-1">
                 <User className="w-4 h-4" />
               </div>
             )}
@@ -770,36 +773,36 @@ export default function AiMedicalDoctorAssistant() {
         ))}
 
         {isTyping && (
-          <div className="flex items-center gap-2 text-xs text-slate-500 italic">
-            <Bot className="w-4 h-4 text-amber-500 animate-spin" />
+          <div className="flex items-center gap-2 text-xs text-[#636E66] italic">
+            <Bot className="w-4 h-4 text-[#527563] animate-pulse" />
             <span>AI Medical Agent is analyzing query and formulating emergency guidance...</span>
           </div>
         )}
       </div>
 
       {/* Input Form */}
-      <div className="p-4 bg-white border-t border-slate-200 flex items-center gap-3">
+      <div className="p-4 bg-white border-t border-[#E9E6DE] flex items-center gap-2.5">
         <input
           type="text"
           value={inputText}
           onChange={e => setInputText(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && handleSendMessage()}
           placeholder="Ask in English or Banglish (e.g., amr jor, ami pregmnt, saape katshe, burn, fracture)..."
-          className="flex-1 px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-amber-500 transition font-medium"
+          className="flex-1 px-4 py-2.5 bg-[#FAF8F4] border border-[#E9E6DE] rounded-xl text-xs text-[#24352F] placeholder:text-[#778078] focus:outline-none focus:border-[#668B78] focus:bg-white transition-colors"
         />
         <button
           onClick={() => handleSendMessage()}
-          className="px-5 py-3 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl shadow-sm flex items-center gap-2 transition"
+          className="px-4 py-2.5 bg-[#527563] hover:bg-[#436152] text-white font-semibold text-xs rounded-xl shadow-sm flex items-center gap-2 transition-colors shrink-0"
         >
           <span>Ask Agent</span>
-          <Send className="w-4 h-4" />
+          <Send className="w-3.5 h-3.5" />
         </button>
       </div>
 
       {/* Footer Legal Disclaimer */}
-      <div className="bg-slate-100 px-5 py-2.5 border-t border-slate-200 text-[11px] text-slate-600 flex items-center justify-between flex-wrap gap-2">
+      <div className="bg-[#F4F1EA] px-5 py-2.5 border-t border-[#E9E6DE] text-[11px] text-[#636E66] flex items-center justify-between flex-wrap gap-2">
         <span>
-          <strong>Strict Medical Protocol:</strong> AI Agent provides topic-matched emergency first-aid decision support. No medication may be administered without permission from a certified MBBS physician.
+          <strong className="text-[#24352F]">Strict Medical Protocol:</strong> AI Agent provides topic-matched emergency first-aid decision support. No medication may be administered without permission from a certified MBBS physician.
         </span>
       </div>
     </div>

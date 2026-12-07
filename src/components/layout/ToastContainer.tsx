@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { useApp } from '@/context/AppContext';
-import { Bell, X } from 'lucide-react';
+import { Bell } from 'lucide-react';
 
 export const ToastContainer: React.FC = () => {
   const { notifications } = useApp();
@@ -10,16 +10,20 @@ export const ToastContainer: React.FC = () => {
   if (notifications.length === 0) return null;
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none">
+    <div
+      role="status"
+      aria-live="polite"
+      className="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"
+    >
       {notifications.map((note, index) => (
         <div
           key={index}
-          className="pointer-events-auto bg-gray-950/90 backdrop-blur-md text-white px-4 py-3 rounded-2xl shadow-2xl border border-white/10 flex items-center gap-3 animate-in fade-in slide-in-from-bottom-3 duration-300"
+          className="pointer-events-auto bg-white text-[#24352F] px-4 py-3.5 rounded-2xl shadow-elevated border border-[#E9E6DE] flex items-center gap-3"
         >
-          <div className="w-8 h-8 rounded-xl bg-kutir-green flex items-center justify-center text-kutir-mint flex-shrink-0">
-            <Bell className="w-4 h-4 animate-bounce" />
+          <div className="w-8 h-8 rounded-xl bg-[#E8EFE7] border border-[#D4E0D2] flex items-center justify-center text-[#527563] flex-shrink-0">
+            <Bell className="w-4 h-4" />
           </div>
-          <p className="text-xs font-medium text-gray-100 flex-1 leading-snug">{note}</p>
+          <p className="text-xs font-medium text-[#24352F] flex-1 leading-snug">{note}</p>
         </div>
       ))}
     </div>

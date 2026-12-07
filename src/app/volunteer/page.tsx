@@ -150,8 +150,8 @@ function VolunteerDashboardContent() {
  };
 
  return (
- <div className="min-h-screen bg-slate-50 text-slate-900 p-4 md:p-8 relative pb-24 font-sans">
- 
+ <div className="min-h-screen bg-[#FAF8F4] text-[#24352F] p-4 md:p-8 relative pb-24 font-sans">
+ <div className="max-w-7xl mx-auto">
  {/* Warm Header Component */}
  <WarmVolunteerHeader
  onOpenCertificate={() => setShowCertificateModal(true)}
@@ -167,74 +167,75 @@ function VolunteerDashboardContent() {
  </div>
  <button
  onClick={() => setShowCvModal(true)}
- className="px-4 py-3 bg-slate-900 hover:bg-slate-800 text-amber-400 font-extrabold text-xs rounded-2xl border border-slate-800 shadow-md flex items-center gap-2 transition"
+ className="px-4 py-3 bg-[#527563] hover:bg-[#436152] text-white font-semibold text-xs rounded-xl shadow-sm flex items-center gap-2 transition-colors"
  >
- <FileText className="w-4 h-4 text-amber-400" />
- <span>Export Official Volunteer CV & Resume</span>
+ <FileText className="w-4 h-4 text-[#EDF4EF]" />
+ <span>Export Official Volunteer CV &amp; Resume</span>
  </button>
  </div>
 
- {/* 5 CATEGORIES MAIN NAVIGATION BAR (Structured Citizen Dashboard Style) */}
- <div className="bg-white border border-slate-200 rounded-2xl p-2 mb-6 shadow-sm grid grid-cols-2 md:grid-cols-5 gap-2">
+ {/* 5 CATEGORIES MAIN NAVIGATION BAR */}
+ <div className="bg-white border border-[#E9E6DE] rounded-2xl p-2 mb-6 shadow-card grid grid-cols-2 md:grid-cols-5 gap-2">
  <button
  onClick={() => setMainTab('missions_shifts')}
- className={`px-4 py-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 ${
+ className={`px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-2 ${
  mainTab === 'missions_shifts'
- ? 'bg-slate-900 text-amber-400 shadow-md'
- : 'bg-slate-50 text-slate-700 hover:bg-slate-100'
+ ? 'bg-[#527563] text-white shadow-xs'
+ : 'bg-[#FAF8F4] text-[#636E66] hover:text-[#24352F] hover:bg-[#F4F1EA]'
  }`}
  >
- <Flame className="w-4 h-4 text-amber-500" />
- <span>Missions & Shifts</span>
+ <Flame className={`w-4 h-4 ${mainTab === 'missions_shifts' ? 'text-[#EDF4EF]' : 'text-[#D69A45]'}`} />
+ <span>Missions &amp; Shifts</span>
  </button>
 
  <button
  onClick={() => setMainTab('ai_ops')}
- className={`px-4 py-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 ${
+ className={`px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-2 ${
  mainTab === 'ai_ops'
- ? 'bg-slate-900 text-amber-400 shadow-md'
- : 'bg-slate-50 text-slate-700 hover:bg-slate-100'
+ ? 'bg-[#527563] text-white shadow-xs'
+ : 'bg-[#FAF8F4] text-[#636E66] hover:text-[#24352F] hover:bg-[#F4F1EA]'
  }`}
  >
- <Cpu className="w-4 h-4 text-blue-500" />
- <span>AI & Emergency Ops</span>
+ <Cpu className={`w-4 h-4 ${mainTab === 'ai_ops' ? 'text-[#EDF4EF]' : 'text-[#527563]'}`} />
+ <span>AI &amp; Emergency Ops</span>
  </button>
 
  <button
  onClick={() => setMainTab('maps_weather')}
- className={`px-4 py-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 ${
+ className={`px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-2 ${
  mainTab === 'maps_weather'
- ? 'bg-slate-900 text-amber-400 shadow-md'
- : 'bg-slate-50 text-slate-700 hover:bg-slate-100'
+ ? 'bg-[#527563] text-white shadow-xs'
+ : 'bg-[#FAF8F4] text-[#636E66] hover:text-[#24352F] hover:bg-[#F4F1EA]'
  }`}
  >
- <Map className="w-4 h-4 text-cyan-500" />
- <span>Weather & Depth</span>
+ <Map className={`w-4 h-4 ${mainTab === 'maps_weather' ? 'text-[#EDF4EF]' : 'text-[#4F7A8C]'}`} />
+ <span>Weather &amp; Depth</span>
  </button>
 
  <button
  onClick={() => setMainTab('safety_medical')}
- className={`px-4 py-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 ${
+ className={`px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-2 ${
  mainTab === 'safety_medical'
- ? 'bg-slate-900 text-amber-400 shadow-md'
- : 'bg-slate-50 text-slate-700 hover:bg-slate-100'
+ ? 'bg-[#527563] text-white shadow-xs'
+ : 'bg-[#FAF8F4] text-[#636E66] hover:text-[#24352F] hover:bg-[#F4F1EA]'
  }`}
  >
- <Shield className="w-4 h-4 text-emerald-500" />
- <span>Safety & Triage</span>
+ <Shield className={`w-4 h-4 ${mainTab === 'safety_medical' ? 'text-[#EDF4EF]' : 'text-[#648B70]'}`} />
+ <span>Safety &amp; Triage</span>
  </button>
 
  <button
  onClick={() => setMainTab('training_cv')}
- className={`px-4 py-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 col-span-2 md:col-span-1 ${
+ className={`px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-2 col-span-2 md:col-span-1 ${
  mainTab === 'training_cv'
- ? 'bg-slate-900 text-amber-400 shadow-md'
- : 'bg-slate-50 text-slate-700 hover:bg-slate-100'
+ ? 'bg-[#527563] text-white shadow-xs'
+ : 'bg-[#FAF8F4] text-[#636E66] hover:text-[#24352F] hover:bg-[#F4F1EA]'
  }`}
  >
- <BookOpen className="w-4 h-4 text-purple-500" />
- <span>Training & Store</span>
+ <BookOpen className={`w-4 h-4 ${mainTab === 'training_cv' ? 'text-[#EDF4EF]' : 'text-[#668B78]'}`} />
+ <span>Training &amp; Store</span>
  </button>
+ </div>
  </div>
 
  {/* MAIN CATEGORY 1: MISSIONS & SHIFTS */}

@@ -149,7 +149,7 @@ export default function EmergencyContactsPage() {
       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3">
         {[
           { code: '999', title: 'National Emergency', desc: 'Police · Fire · Ambulance', color: 'bg-rose-600' },
-          { code: '1090', title: 'Disaster Alert IVR', desc: 'Flood & Cyclone Updates', color: 'bg-[#003d29]' },
+          { code: '1090', title: 'Disaster Alert IVR', desc: 'Flood & Cyclone Updates', color: 'bg-[#527563]' },
           { code: '16263', title: 'DGHS Health Window', desc: 'Medical & Tele-Doc', color: 'bg-emerald-600' },
           { code: '333', title: 'National Citizen Aid', desc: 'Govt Relief & Info', color: 'bg-blue-600' },
           { code: '106', title: 'Emergency Anti-Graft', desc: 'Flood Relief Help', color: 'bg-amber-600' }
@@ -220,7 +220,7 @@ export default function EmergencyContactsPage() {
               onClick={() => setSelectedCategory(cat.id)}
               className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${
                 selectedCategory === cat.id
-                  ? 'bg-[#003d29] text-white shadow-xs'
+                  ? 'bg-[#527563] text-white shadow-xs'
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
               }`}
             >
@@ -317,7 +317,7 @@ export default function EmergencyContactsPage() {
 
                     <a
                       href={`tel:${c.phone}`}
-                      className="mt-1 w-full py-2.5 px-3 bg-[#003d29] hover:bg-[#002b1d] text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-xs transition active:scale-95"
+                      className="mt-1 w-full py-2.5 px-3 bg-[#527563] hover:bg-[#436152] text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-2 shadow-xs transition-colors active:scale-[0.99]"
                     >
                       <PhoneCall className="w-3.5 h-3.5" />
                       Direct Call Now

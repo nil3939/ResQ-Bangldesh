@@ -4,27 +4,103 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: light;
+  --resq-bg: #FAF8F4;
+  --resq-bg-secondary: #F4F1EA;
+  --resq-surface: #FFFFFF;
+  --resq-text: #24352F;
+  --resq-text-muted: #636E66;
+  --resq-accent: #668B78;
+  --resq-accent-hover: #527563;
+  --resq-accent-soft: #A7B9A5;
+  --resq-sage: #E8EFE7;
+  --resq-mint: #EDF4EF;
+  --resq-cream: #F3EBDD;
+  --resq-border: #E9E6DE;
+  --resq-emergency: #D85B52;
+  --resq-warning: #D69A45;
+  --resq-success: #648B70;
+}
+
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF8F4;
+    color: #24352F;
+  }
+
   body {
-    @apply bg-[#f8faf9] text-kutir-charcoal antialiased selection:bg-kutir-mint selection:text-kutir-green;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #FAF8F4;
+    color: #24352F;
+    accent-color: #527563;
+    @apply antialiased selection:bg-[#E8EFE7] selection:text-[#24352F];
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Accessible focus indicators across all interactive elements */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #527563;
+    outline-offset: 2px;
   }
 }
 
-/* Custom scrollbar */
+@layer components {
+  .resq-card {
+    @apply bg-white border border-[#E9E6DE] rounded-2xl shadow-card transition-all duration-200;
+  }
+
+  .resq-card-interactive {
+    @apply bg-white border border-[#E9E6DE] rounded-2xl shadow-card hover:shadow-card-hover hover:border-[#D5D0C3] transition-all duration-200;
+  }
+
+  .resq-card-muted {
+    @apply bg-[#F4F1EA] border border-[#E9E6DE] rounded-2xl;
+  }
+
+  .resq-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-[#527563] hover:bg-[#436152] text-white font-semibold rounded-xl px-4 py-2.5 text-sm shadow-sm transition-all duration-150 active:scale-[0.99];
+  }
+
+  .resq-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 bg-white hover:bg-[#F4F1EA] text-[#24352F] border border-[#E9E6DE] hover:border-[#D5D0C3] font-semibold rounded-xl px-4 py-2.5 text-sm shadow-xs transition-all duration-150 active:scale-[0.99];
+  }
+
+  .resq-btn-sage {
+    @apply inline-flex items-center justify-center gap-2 bg-[#E8EFE7] hover:bg-[#DCE7DA] text-[#24352F] border border-[#D4E0D2] font-semibold rounded-xl px-4 py-2.5 text-sm transition-all duration-150 active:scale-[0.99];
+  }
+
+  .resq-btn-emergency {
+    @apply inline-flex items-center justify-center gap-2 bg-[#D85B52] hover:bg-[#C24A41] text-white font-semibold rounded-xl px-4 py-2.5 text-sm shadow-sm transition-all duration-150 active:scale-[0.99];
+  }
+
+  .resq-input {
+    @apply w-full bg-white border border-[#E9E6DE] focus:border-[#668B78] focus:ring-2 focus:ring-[#668B78]/15 rounded-xl px-3.5 py-2.5 text-sm text-[#24352F] placeholder:text-[#778078] transition-colors outline-none;
+  }
+
+  .resq-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold;
+  }
+}
+
+/* Refined warm scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f3;
+  background: #F4F1EA;
 }
 ::-webkit-scrollbar-thumb {
-  background: #a3c7bc;
+  background: #C7C2B6;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #00583e;
+  background: #668B78;
 }
 
 /* Leaflet map customizations */
@@ -33,6 +109,7 @@
   height: 100%;
   border-radius: 1rem;
   z-index: 10;
+  font-family: inherit;
 }
 
 .custom-pulse-pin {
@@ -44,15 +121,15 @@
 @keyframes pulse-ring {
   0% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7);
+    box-shadow: 0 0 0 0 rgba(216, 91, 82, 0.55);
   }
   70% {
     transform: scale(1.1);
-    box-shadow: 0 0 0 10px rgba(220, 38, 38, 0);
+    box-shadow: 0 0 0 10px rgba(216, 91, 82, 0);
   }
   100% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+    box-shadow: 0 0 0 0 rgba(216, 91, 82, 0);
   }
 }
 
@@ -60,124 +137,22 @@
   animation: pulse-ring 2s infinite cubic-bezier(0.45, 0, 0.55, 1);
 }
 
-/* Tactile 3D Surface & Button Utilities (Warm Light & Dark) */
+/* Smooth subtle utility aliases for compatibility */
 .card-3d-light {
-  background: linear-gradient(180deg, #ffffff 0%, #fbf8f3 100%);
-  border: 1px solid #e7dfd3;
-  border-bottom: 3px solid #d5c8b5;
-  box-shadow: 0 10px 24px -8px rgba(45, 34, 22, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  background: #FFFFFF;
+  border: 1px solid #E9E6DE;
+  box-shadow: 0 1px 3px rgba(36, 53, 47, 0.04), 0 6px 20px -6px rgba(36, 53, 47, 0.06);
 }
 
 .card-3d-light:hover {
-  box-shadow: 0 16px 30px -10px rgba(45, 34, 22, 0.14), inset 0 1px 0 rgba(255, 255, 255, 1);
+  border-color: #DCD7CC;
+  box-shadow: 0 4px 12px -2px rgba(36, 53, 47, 0.06), 0 14px 28px -8px rgba(36, 53, 47, 0.08);
 }
 
-.card-3d-dark {
-  background: linear-gradient(180deg, #24201c 0%, #1c1916 100%);
-  border: 1px solid #38312a;
-  border-bottom: 3px solid #12100d;
-  box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 244, 230, 0.07);
-}
-
-.card-3d-dark:hover {
-  box-shadow: 0 20px 36px -12px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 244, 230, 0.12);
-}
-
-.btn-3d {
-  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22), 0 8px 16px -4px rgba(0, 0, 0, 0.18);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
-}
-
-.btn-3d:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.22), 0 12px 20px -4px rgba(0, 0, 0, 0.22);
-}
-
-.btn-3d:active {
-  transform: translateY(2px);
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.22), 0 4px 8px -2px rgba(0, 0, 0, 0.15);
-}
-
-.btn-3d-amber {
-  background: linear-gradient(180deg, #d97706 0%, #b45309 100%);
-  border: 1px solid #92400e;
-  border-bottom: 3.5px solid #78350f;
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(180, 83, 9, 0.25);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.btn-3d-amber:hover {
-  background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
-  transform: translateY(-1.5px);
-  box-shadow: 0 6px 16px rgba(180, 83, 9, 0.35);
-}
-
-.btn-3d-amber:active {
-  transform: translateY(2px);
-  border-bottom-width: 1px;
-  box-shadow: 0 2px 4px rgba(180, 83, 9, 0.2);
-}
-
-.btn-3d-red {
-  background: linear-gradient(180deg, #dc2626 0%, #b91c1c 100%);
-  border: 1px solid #991b1b;
-  border-bottom: 3.5px solid #7f1d1d;
-  color: #ffffff;
-  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.3);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.btn-3d-red:hover {
-  background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
-  transform: translateY(-1.5px);
-  box-shadow: 0 6px 18px rgba(220, 38, 38, 0.45);
-}
-
-.btn-3d-red:active {
-  transform: translateY(2px);
-  border-bottom-width: 1px;
-  box-shadow: 0 2px 4px rgba(220, 38, 38, 0.2);
-}
-
-.btn-3d-warm {
-  background: linear-gradient(180deg, #ffffff 0%, #f7f3eb 100%);
-  border: 1px solid #dfd6c8;
-  border-bottom: 3.5px solid #c9bda9;
-  color: #292524;
-  box-shadow: 0 3px 8px rgba(45, 34, 22, 0.08);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.btn-3d-warm:hover {
-  background: #ffffff;
-  transform: translateY(-1.5px);
-  box-shadow: 0 6px 14px rgba(45, 34, 22, 0.13);
-}
-
-.btn-3d-warm:active {
-  transform: translateY(2px);
-  border-bottom-width: 1px;
-  box-shadow: 0 2px 4px rgba(45, 34, 22, 0.05);
-}
-
-.btn-3d-dark {
-  background: linear-gradient(180deg, #2e2823 0%, #221d19 100%);
-  border: 1px solid #453c34;
-  border-bottom: 3.5px solid #14110e;
-  color: #f5f0eb;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.btn-3d-dark:hover {
-  background: linear-gradient(180deg, #38312b 0%, #2a241f 100%);
-  transform: translateY(-1.5px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
-}
-
-.btn-3d-dark:active {
-  transform: translateY(2px);
-  border-bottom-width: 1px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+@media (forced-colors: active) {
+  .resq-card,
+  .resq-card-interactive,
+  .resq-card-muted {
+    border: 1px solid CanvasText;
+  }
 }

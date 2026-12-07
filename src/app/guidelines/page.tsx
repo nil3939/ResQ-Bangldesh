@@ -96,10 +96,10 @@ export default function PreparednessGuidelinesPage() {
               key={tab.type}
               type="button"
               onClick={() => setSelectedType(tab.type)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold whitespace-nowrap transition border ${
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors border ${
                 isSelected
-                  ? 'bg-[#003d29] text-white border-[#003d29] shadow-sm scale-102'
-                  : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50 hover:border-gray-300'
+                  ? 'bg-[#527563] text-white border-[#527563] shadow-xs'
+                  : 'bg-white border-[#E9E6DE] text-[#24352F] hover:bg-[#F4F1EA] hover:border-[#A7B9A5]'
               }`}
             >
               <Icon className={`w-4 h-4 ${isSelected ? 'text-kutir-mint' : 'text-gray-400'}`} />

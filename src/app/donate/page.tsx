@@ -834,7 +834,7 @@ export default function DonatePage() {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="flex-1 py-2.5 px-4 bg-[#003d29] hover:bg-[#002b1d] text-white rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition"
+                className="flex-1 py-2.5 px-4 bg-[#527563] hover:bg-[#436152] text-white rounded-xl font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
                 Print / Save Receipt

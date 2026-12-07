@@ -453,24 +453,31 @@ export default function CitizenDashboardPage() {
         />
 
         {/* 2. EXECUTIVE HERO COMMAND BANNER & 1-TAP ACTION BAR */}
-        <div className="bg-gradient-to-r from-kutir-green via-[#003d29] to-[#002417] text-white p-6 sm:p-8 rounded-3xl shadow-xl border border-kutir-mint/20 relative overflow-hidden space-y-6">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-kutir-mint/5 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
-
+        <div className="bg-white text-[#24352F] p-6 sm:p-8 rounded-2xl shadow-card border border-[#E9E6DE] relative overflow-hidden space-y-6">
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 bg-kutir-mint/20 text-kutir-mint text-xs font-bold px-3 py-1 rounded-full border border-kutir-mint/30">
-                <ShieldCheck className="w-4 h-4" />
+              <div className="inline-flex items-center gap-2 bg-[#E8EFE7] text-[#24352F] text-xs font-semibold px-3 py-1 rounded-lg border border-[#D4E0D2]">
+                <ShieldCheck className="w-4 h-4 text-[#527563]" />
                 <span>Executive Citizen Disaster Command Center</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#24352F]">
                 Welcome back, {currentUser?.name}
               </h1>
-              <p className="text-xs sm:text-sm text-gray-200 flex flex-wrap items-center gap-2">
-                <span>District Sector: <strong className="text-white bg-white/10 px-2 py-0.5 rounded-md">{userDistrict}</strong></span>
-                <span>&bull;</span>
-                <span>Address: <strong>{currentUser?.address || 'Sector Center'}</strong></span>
-                <span>&bull;</span>
-                <span>Contact: <strong>{currentUser?.phone}</strong></span>
+              <p className="text-xs sm:text-sm text-[#636E66] flex flex-wrap items-center gap-2">
+                <span>
+                  District Sector:{' '}
+                  <strong className="text-[#24352F] bg-[#F4F1EA] border border-[#E9E6DE] px-2 py-0.5 rounded-md">
+                    {userDistrict}
+                  </strong>
+                </span>
+                <span className="text-[#DCD7CC]">&bull;</span>
+                <span>
+                  Address: <strong className="text-[#24352F]">{currentUser?.address || 'Sector Center'}</strong>
+                </span>
+                <span className="text-[#DCD7CC]">&bull;</span>
+                <span>
+                  Contact: <strong className="text-[#24352F]">{currentUser?.phone}</strong>
+                </span>
               </p>
             </div>
 
@@ -479,45 +486,45 @@ export default function CitizenDashboardPage() {
               {/* SOS Rescue Button */}
               <Link
                 href="/citizen/request"
-                className="flex items-center gap-2 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white font-extrabold text-xs px-4 py-3 rounded-2xl shadow-lg transition transform hover:-translate-y-0.5"
+                className="flex items-center gap-2 bg-[#D85B52] hover:bg-[#C24A41] text-white font-semibold text-xs px-4 py-2.5 rounded-xl shadow-sm transition-colors"
               >
-                <span className="w-2.5 h-2.5 rounded-full bg-white animate-ping" />
-                <span>REQUEST SOS</span>
+                <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+                <span>Request SOS</span>
               </Link>
 
               {/* AI Safest Escape Route Trigger */}
               <button
                 onClick={() => setSafeRouteOpen(true)}
-                className="flex items-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-xs px-4 py-3 rounded-2xl shadow-md transition transform hover:-translate-y-0.5"
+                className="flex items-center gap-2 bg-[#527563] hover:bg-[#436152] text-white font-semibold text-xs px-4 py-2.5 rounded-xl shadow-sm transition-colors"
               >
-                <Navigation className="w-4 h-4 text-kutir-mint animate-pulse" />
-                <span>SAFEST ESCAPE ROUTE</span>
+                <Navigation className="w-4 h-4 text-[#EDF4EF]" />
+                <span>Safest Escape Route</span>
               </button>
 
               {/* 3. ADVANCED FEATURE: RESCUE STROBE & SIREN MODAL TRIGGER */}
               <button
                 onClick={() => setBeaconOpen(true)}
-                className="flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-gray-950 font-black text-xs px-4 py-3 rounded-2xl shadow-md transition transform hover:-translate-y-0.5"
+                className="flex items-center gap-2 bg-[#FBF3E4] hover:bg-[#F5E6C8] text-[#8A5A14] border border-[#EBD5B0] font-semibold text-xs px-4 py-2.5 rounded-xl transition-colors"
               >
-                <Flashlight className="w-4 h-4" />
-                <span>RESCUE BEACON</span>
+                <Flashlight className="w-4 h-4 text-[#D69A45]" />
+                <span>Rescue Beacon</span>
               </button>
 
               {/* Direct Link to Recovery Demands */}
               <Link
                 href="/citizen/recovery"
-                className="flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white font-bold text-xs px-4 py-3 rounded-2xl border border-white/20 transition"
+                className="flex items-center gap-2 bg-[#FAF8F4] hover:bg-[#F4F1EA] text-[#24352F] font-semibold text-xs px-4 py-2.5 rounded-xl border border-[#E9E6DE] transition-colors"
               >
-                <Hammer className="w-4 h-4 text-amber-300" />
+                <Hammer className="w-4 h-4 text-[#527563]" />
                 <span>Recovery Claims</span>
               </Link>
 
               {/* Donate Relief */}
               <Link
                 href="/donate"
-                className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-3 rounded-2xl shadow-sm transition"
+                className="flex items-center gap-2 bg-[#E8EFE7] hover:bg-[#DCE7DA] text-[#24352F] border border-[#D4E0D2] font-semibold text-xs px-4 py-2.5 rounded-xl transition-colors"
               >
-                <Heart className="w-4 h-4 fill-current" />
+                <Heart className="w-4 h-4 text-[#527563]" />
                 <span>Donate Relief</span>
               </Link>
             </div>
