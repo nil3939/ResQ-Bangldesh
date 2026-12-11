@@ -187,7 +187,7 @@ function AuthContent() {
               <LifeBuoy className="w-6 h-6 text-[#EDF4EF]" />
             </div>
             <span className="text-2xl font-bold tracking-tight text-[#24352F]">
-              ResQ <span className="text-[#527563]">Bangladesh</span>
+              Last <span className="text-[#527563]">Hope</span>
             </span>
           </Link>
           <p className="text-xs sm:text-sm text-[#636E66]">

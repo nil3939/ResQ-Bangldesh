@@ -23,7 +23,7 @@ const hindSiliguri = Hind_Siliguri({
 });
 
 export const metadata: Metadata = {
-  title: 'ResQ Bangladesh — National Disaster Relief & Humanitarian Coordination',
+  title: 'Last Hope — National Disaster Relief & Humanitarian Coordination',
   description:
     'Integrated Emergency Dispatch, Leaflet GIS Disaster Mapping, Volunteer Mobilization, AI Medical Triage, and National Cyber Defense System.',
   manifest: '/manifest.json',

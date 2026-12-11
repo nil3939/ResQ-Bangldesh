@@ -99,7 +99,7 @@ export default function HomePage() {
             </h1>
 
             <p className="text-base sm:text-lg text-[#636E66] max-w-2xl leading-relaxed">
-              ResQ Bangladesh connects stranded citizens, volunteer speedboat rescue units, shelter command centers,
+              Last Hope connects stranded citizens, volunteer speedboat rescue units, shelter command centers,
               and relief supply lines across flood and cyclone zones with instant AI triage.
             </p>
 

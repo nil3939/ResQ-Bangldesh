@@ -14,7 +14,7 @@ export const Footer: React.FC = () => {
                 <LifeBuoy className="w-5 h-5 text-[#EDF4EF]" />
               </div>
               <span className="text-base font-bold tracking-tight text-[#24352F]">
-                ResQ <span className="text-[#527563]">Bangladesh</span>
+                Last <span className="text-[#527563]">Hope</span>
               </span>
             </div>
             <p className="text-xs text-[#636E66] leading-relaxed">
@@ -137,7 +137,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="border-t border-[#E9E6DE] mt-10 pt-6 flex flex-wrap items-center justify-between text-xs text-[#778078] gap-4">
-          <p>&copy; {new Date().getFullYear()} ResQ Bangladesh. Developed for humanitarian relief &amp; national resilience.</p>
+          <p>&copy; {new Date().getFullYear()} Last Hope. Developed for humanitarian relief &amp; national resilience.</p>
           <div className="flex items-center gap-3 text-[#636E66]">
             <span>Powered by Next.js, Node, Leaflet &amp; OpenRouter AI</span>
             <span aria-hidden="true">&bull;</span>

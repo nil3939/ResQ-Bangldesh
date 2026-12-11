@@ -73,7 +73,7 @@ export const MainNavbar: React.FC = () => {
           </div>
           <div>
             <span className="text-lg font-bold tracking-tight text-[#24352F] block leading-none">
-              ResQ <span className="text-[#527563]">Bangladesh</span>
+              Last <span className="text-[#527563]">Hope</span>
             </span>
             <span className="text-[11px] text-[#778078] font-medium block mt-0.5">
               Humanitarian Disaster Coordination
