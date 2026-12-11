@@ -602,7 +602,7 @@ export default function AiMedicalDoctorAssistant() {
       const res = await fetch('/api/ai/medical-chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query })
+        body: JSON.stringify({ query, history: messages.slice(-6) })
       });
       const data = await res.json();
 

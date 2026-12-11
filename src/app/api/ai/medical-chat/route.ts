@@ -2,44 +2,46 @@ import { NextResponse } from 'next/server';
 
 export async function POST(req: Request) {
   try {
-    const { query } = await req.json();
+    const { query, history = [] } = await req.json();
     if (!query || typeof query !== 'string') {
       return NextResponse.json({ error: 'Query is required' }, { status: 400 });
     }
 
     const apiKey = process.env.OPENROUTER_API_KEY;
     if (!apiKey) {
-      return NextResponse.json({ fallback: true }, { status: 200 });
+      return NextResponse.json({ fallback: true, reason: 'missing_api_key' }, { status: 200 });
     }
 
     const primaryModel = process.env.OPENROUTER_MODEL || 'google/gemma-4-31b-it:free';
     const fallbackModel = process.env.OPENROUTER_FALLBACK_MODEL || 'nvidia/nemotron-3.5-lightning:free';
     const modelsToTry = Array.from(new Set([primaryModel, fallbackModel].filter(Boolean)));
 
-    const systemPrompt = `You are the ResQ Bangladesh 24/7 AI Emergency Medical Advisor.
-You support English, Bengali, and Banglish (e.g., "amr jor", "ami pregmnt", "saape katshe", "pet betha").
-STRICT SAFETY RULE: You provide emergency first-aid guidance and triage only. NEVER prescribe or instruct administering any medicine without a certified MBBS doctor's approval. Every suggested medicine MUST be marked for physician review only.
+    const systemPrompt = `You are the ResQ Bangladesh 24/7 AI Emergency Medical & Disaster Assistant.
+You converse naturally like ChatGPT/Gemini in English, Bengali, or Banglish (matching the user's language).
+- If the user says a greeting (e.g., "hi", "hello", "assalamualaikum", "kemon acho") or asks a general question, reply warmly and conversationally, and omit firstAidSteps/prescriptions (set them to []).
+- If the user describes a medical symptom, injury, or disaster emergency, provide clear, tailored, empathetic guidance with appropriate triageTag, firstAidSteps, and optional physician-review prescriptions.
+- STRICT SAFETY RULE: NEVER prescribe or instruct administering any medicine without a certified MBBS doctor's approval.
 
 Respond ONLY with valid JSON in this exact structure:
 {
-  "topicLabel": "<short topic title>",
-  "triageTag": "CRITICAL_RED" | "URGENT_YELLOW" | "STABLE_GREEN",
-  "text": "<clear, empathetic 2-4 sentence emergency guidance tailored to the exact symptom>",
+  "topicLabel": "<short topic title, e.g. 'Greeting' or 'Fever & Chills'>",
+  "triageTag": "CRITICAL_RED" | "URGENT_YELLOW" | "STABLE_GREEN" | null,
+  "text": "<natural, helpful conversational reply>",
   "warningMessage": "<optional critical warning string or null>",
-  "firstAidSteps": ["<step 1>", "<step 2>", "<step 3>", "<step 4>"],
-  "prescriptions": [
-    {
-      "medicineName": "<name>",
-      "dosage": "<general reference / doctor-determined>",
-      "instructions": "<safety note>",
-      "doctorPermissionRequired": true
-    }
-  ]
+  "firstAidSteps": [],
+  "prescriptions": []
 }`;
+
+    const recentHistory = Array.isArray(history)
+      ? history.slice(-6).map((m: any) => ({
+          role: m.sender === 'user' ? 'user' : 'assistant',
+          content: String(m.text || ''),
+        }))
+      : [];
 
     for (const model of modelsToTry) {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 5000);
+      const timeoutId = setTimeout(() => controller.abort(), 8000);
 
       try {
         const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
@@ -54,10 +56,11 @@ Respond ONLY with valid JSON in this exact structure:
             model,
             messages: [
               { role: 'system', content: systemPrompt },
+              ...recentHistory,
               { role: 'user', content: query },
             ],
             response_format: { type: 'json_object' },
-            temperature: 0.2,
+            temperature: 0.4,
           }),
           signal: controller.signal,
         });
@@ -74,11 +77,11 @@ Respond ONLY with valid JSON in this exact structure:
             fallback: false,
             model,
             response: {
-              topicLabel: parsed.topicLabel || 'Emergency Medical Guidance',
+              topicLabel: parsed.topicLabel || 'AI Medical Assistant',
               triageTag: ['CRITICAL_RED', 'URGENT_YELLOW', 'STABLE_GREEN'].includes(parsed.triageTag)
                 ? parsed.triageTag
-                : 'URGENT_YELLOW',
-              text: parsed.text || 'Please consult an attending field physician immediately.',
+                : undefined,
+              text: parsed.text || 'How can I help you today?',
               warningMessage: parsed.warningMessage || undefined,
               firstAidSteps: Array.isArray(parsed.firstAidSteps) ? parsed.firstAidSteps : [],
               prescriptions: Array.isArray(parsed.prescriptions)
@@ -97,8 +100,8 @@ Respond ONLY with valid JSON in this exact structure:
       }
     }
 
-    return NextResponse.json({ fallback: true }, { status: 200 });
+    return NextResponse.json({ fallback: true, reason: 'api_error' }, { status: 200 });
   } catch {
-    return NextResponse.json({ fallback: true }, { status: 200 });
+    return NextResponse.json({ fallback: true, reason: 'server_error' }, { status: 200 });
   }
 }
