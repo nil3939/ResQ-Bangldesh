@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter, Hind_Siliguri } from 'next/font/google';
 import './globals.css';
 import { AppProvider } from '@/context/AppContext';
@@ -6,6 +6,7 @@ import { TopAnnouncementBar } from '@/components/layout/TopAnnouncementBar';
 import { MainNavbar } from '@/components/layout/MainNavbar';
 import { Footer } from '@/components/layout/Footer';
 import { ToastContainer } from '@/components/layout/ToastContainer';
+import { PwaRegistrar } from '@/components/layout/PwaRegistrar';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -25,6 +26,13 @@ export const metadata: Metadata = {
   title: 'ResQ Bangladesh — National Disaster Relief & Humanitarian Coordination',
   description:
     'Integrated Emergency Dispatch, Leaflet GIS Disaster Mapping, Volunteer Mobilization, AI Medical Triage, and National Cyber Defense System.',
+  manifest: '/manifest.json',
+};
+
+export const viewport: Viewport = {
+  themeColor: '#527563',
+  width: 'device-width',
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -41,6 +49,7 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer />
           <ToastContainer />
+          <PwaRegistrar />
         </AppProvider>
       </body>
     </html>

@@ -119,7 +119,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       });
     }
 
+    // Serverless / Vercel real-time polling fallback (every 15s)
+    const pollInterval = setInterval(() => {
+      fetch('/api/alerts')
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.alerts) setAlerts(data.alerts);
+        })
+        .catch(() => {});
+    }, 15000);
+
     return () => {
+      clearInterval(pollInterval);
       socket?.off('alert:broadcast');
       socket?.off('request:new');
       socket?.off('security:alert');

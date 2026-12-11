@@ -582,26 +582,48 @@ export default function AiMedicalDoctorAssistant() {
     };
   };
 
-  const handleSendMessage = (textToSend?: string) => {
+  const handleSendMessage = async (textToSend?: string) => {
     const query = textToSend || inputText;
     if (!query.trim()) return;
 
+    const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     const userMsg: ChatMessage = {
       id: `user-${Date.now()}`,
       sender: 'user',
       text: query,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      timestamp
     };
 
     setMessages(prev => [...prev, userMsg]);
     if (!textToSend) setInputText('');
     setIsTyping(true);
 
-    setTimeout(() => {
-      const aiResponse = generateMedicalResponse(query);
-      setMessages(prev => [...prev, aiResponse]);
-      setIsTyping(false);
-    }, 800);
+    try {
+      const res = await fetch('/api/ai/medical-chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query })
+      });
+      const data = await res.json();
+
+      if (res.ok && !data.fallback && data.response) {
+        const aiResponse: ChatMessage = {
+          id: `ai-${Date.now()}`,
+          sender: 'ai',
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          ...data.response
+        };
+        setMessages(prev => [...prev, aiResponse]);
+        setIsTyping(false);
+        return;
+      }
+    } catch {
+      // Offline or network error: seamlessly fall back to local medical triage engine
+    }
+
+    const fallbackResponse = generateMedicalResponse(query);
+    setMessages(prev => [...prev, fallbackResponse]);
+    setIsTyping(false);
   };
 
   const triageBadge = (tag?: string) => {
