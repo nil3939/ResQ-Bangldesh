@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { resqStore } from '@/lib/store';
+import { connectToMongoDB, MongoUser } from '@/lib/mongodb';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { User, UserRole } from '@/types';
@@ -122,6 +123,34 @@ export async function POST(req: Request) {
         { expiresIn: '7d' }
       );
 
+      // Persist to MongoDB Atlas if configured
+      try {
+        const db = await connectToMongoDB();
+        if (db) {
+          await MongoUser.findOneAndUpdate(
+            { email: newUser.email },
+            {
+              id: newUser.id,
+              name: newUser.name,
+              email: newUser.email,
+              phone: newUser.phone,
+              passwordHash: hashedPassword,
+              role: newUser.role,
+              district: newUser.district,
+              address: newUser.address,
+              skills: newUser.skills || [],
+              availability: newUser.availability || 'Available',
+              emergencyContact: newUser.emergencyContact,
+              badges: newUser.badges || [],
+              stats: newUser.stats,
+            },
+            { upsert: true, new: true }
+          );
+        }
+      } catch (dbErr) {
+        console.warn('MongoDB user save skipped:', dbErr);
+      }
+
       return NextResponse.json({
         success: true,
         user: sanitizeUser(newUser),
@@ -136,7 +165,36 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Both email and password are required to sign in.' }, { status: 400 });
     }
 
-    const user = resqStore.getUserByEmail(email.trim().toLowerCase());
+    let user = resqStore.getUserByEmail(email.trim().toLowerCase());
+    if (!user) {
+      try {
+        const db = await connectToMongoDB();
+        if (db) {
+          const mongoDoc: any = await MongoUser.findOne({ email: email.trim().toLowerCase() }).lean();
+          if (mongoDoc) {
+            user = {
+              id: mongoDoc.id,
+              name: mongoDoc.name,
+              email: mongoDoc.email,
+              phone: mongoDoc.phone,
+              password: mongoDoc.passwordHash,
+              role: mongoDoc.role,
+              district: mongoDoc.district,
+              address: mongoDoc.address,
+              isVerified: true,
+              skills: mongoDoc.skills,
+              availability: mongoDoc.availability,
+              emergencyContact: mongoDoc.emergencyContact,
+              badges: mongoDoc.badges,
+              stats: mongoDoc.stats,
+              createdAt: mongoDoc.createdAt?.toISOString?.() || new Date().toISOString(),
+            } as User;
+          }
+        }
+      } catch (dbErr) {
+        console.warn('MongoDB user lookup skipped:', dbErr);
+      }
+    }
     if (!user) {
       return NextResponse.json(
         { error: 'No account found with this email. Please sign up first.' },
