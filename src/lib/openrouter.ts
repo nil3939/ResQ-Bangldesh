@@ -19,7 +19,9 @@ export interface TriageResult {
 
 export async function calculateAiPriority(input: TriageInput): Promise<TriageResult> {
   const apiKey = process.env.OPENROUTER_API_KEY;
-  const model = process.env.OPENROUTER_MODEL || 'google/gemini-2.0-flash-001';
+  const primaryModel = process.env.OPENROUTER_MODEL || 'google/gemma-4-31b-it:free';
+  const fallbackModel = process.env.OPENROUTER_FALLBACK_MODEL || 'nvidia/nemotron-3.5-lightning:free';
+  const modelsToTry = Array.from(new Set([primaryModel, fallbackModel].filter(Boolean)));
 
   // Fast offline heuristic triage engine (guarantees real-time resilience)
   const heuristic = evaluateHeuristicPriority(input);
@@ -28,8 +30,7 @@ export async function calculateAiPriority(input: TriageInput): Promise<TriageRes
     return heuristic;
   }
 
-  try {
-    const prompt = `
+  const prompt = `
 You are ResQ Bangladesh Emergency Triage AI. Analyze this disaster relief SOS request and calculate an exact priority score.
 
 Input:
@@ -49,46 +50,51 @@ Respond ONLY with valid JSON in this exact structure:
 }
 `;
 
+  for (const model of modelsToTry) {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 4500); // 4.5s fast timeout
 
-    const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-        'HTTP-Referer': 'https://resq-bangladesh.gov.bd',
-        'X-Title': 'ResQ Bangladesh Disaster System',
-      },
-      body: JSON.stringify({
-        model,
-        messages: [{ role: 'user', content: prompt }],
-        response_format: { type: 'json_object' },
-        temperature: 0.1,
-      }),
-      signal: controller.signal,
-    });
+    try {
+      const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${apiKey}`,
+          'HTTP-Referer': 'https://resq-bangladesh.gov.bd',
+          'X-Title': 'ResQ Bangladesh Disaster System',
+        },
+        body: JSON.stringify({
+          model,
+          messages: [{ role: 'user', content: prompt }],
+          response_format: { type: 'json_object' },
+          temperature: 0.1,
+        }),
+        signal: controller.signal,
+      });
 
-    clearTimeout(timeoutId);
+      clearTimeout(timeoutId);
 
-    if (!response.ok) {
-      return heuristic;
+      if (!response.ok) {
+        console.warn(`OpenRouter model ${model} returned ${response.status}, trying fallback if available.`);
+        continue;
+      }
+
+      const data = await response.json();
+      const content = data.choices?.[0]?.message?.content;
+      if (content) {
+        const parsed = JSON.parse(content);
+        return {
+          score: Math.min(100, Math.max(0, Number(parsed.score) || heuristic.score)),
+          calculatedPriority: parsed.calculatedPriority || heuristic.calculatedPriority,
+          confidence: Number(parsed.confidence) || heuristic.confidence,
+          reasoning: parsed.reasoning || heuristic.reasoning,
+          factors: Array.isArray(parsed.factors) ? parsed.factors : heuristic.factors,
+        };
+      }
+    } catch (err) {
+      clearTimeout(timeoutId);
+      console.warn(`OpenRouter model ${model} failed or timed out:`, err);
     }
-
-    const data = await response.json();
-    const content = data.choices?.[0]?.message?.content;
-    if (content) {
-      const parsed = JSON.parse(content);
-      return {
-        score: Math.min(100, Math.max(0, Number(parsed.score) || heuristic.score)),
-        calculatedPriority: parsed.calculatedPriority || heuristic.calculatedPriority,
-        confidence: Number(parsed.confidence) || heuristic.confidence,
-        reasoning: parsed.reasoning || heuristic.reasoning,
-        factors: Array.isArray(parsed.factors) ? parsed.factors : heuristic.factors,
-      };
-    }
-  } catch (err) {
-    console.warn('OpenRouter API request failed or timed out, using heuristic triage:', err);
   }
 
   return heuristic;
