@@ -165,7 +165,7 @@ function TrackerContent() {
         <h1 className="text-3xl font-black text-kutir-charcoal">
           Live Emergency Request Tracking
         </h1>
-        <p className="text-xs sm:text-sm text-gray-500">
+        <p className="text-xs sm:text-sm text-[#778078]">
           Real-time status updates, assigned volunteer contact, and mission coordination chat.
         </p>
       </div>
@@ -173,7 +173,7 @@ function TrackerContent() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Left Column: Request List */}
         <div className="lg:col-span-4 space-y-3">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-[#778078]">
             Emergency Requests ({requests.length})
           </h3>
 
@@ -188,7 +188,7 @@ function TrackerContent() {
                 className={`p-4 rounded-2xl border transition cursor-pointer ${
                   selectedRequest?.id === r.id
                     ? 'bg-kutir-mint/30 border-kutir-green shadow-xs'
-                    : 'bg-white hover:bg-gray-50 border-gray-100'
+                    : 'bg-white hover:bg-[#FAF8F4] border-[#E9E6DE]'
                 }`}
               >
                 <div className="flex items-center justify-between mb-1">
@@ -206,14 +206,14 @@ function TrackerContent() {
                   </span>
                 </div>
 
-                <h4 className="text-sm font-bold text-gray-900">
+                <h4 className="text-sm font-bold text-[#24352F]">
                   {r.category} &bull; {r.affectedPeople} People
                 </h4>
-                <p className="text-xs text-gray-500 line-clamp-1">{r.location.address}</p>
+                <p className="text-xs text-[#778078] line-clamp-1">{r.location.address}</p>
 
                 <div className="mt-2 flex items-center justify-between text-xs">
-                  <span className="text-gray-600 font-medium">{r.status}</span>
-                  <span className="text-kutir-green font-bold text-[11px]">
+                  <span className="text-[#636E66] font-medium">{r.status}</span>
+                  <span className="text-[#527563] font-bold text-[11px]">
                     {r.assignedVolunteerName ? `Responded` : `Queueing`} &rarr;
                   </span>
                 </div>
@@ -227,13 +227,13 @@ function TrackerContent() {
           {selectedRequest ? (
             <>
               {/* Detailed Progress Card */}
-              <div className="bg-white p-6 sm:p-8 rounded-3xl border border-gray-100 shadow-soft space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-4">
+              <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#E9E6DE] shadow-soft space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E9E6DE] pb-4">
                   <div>
-                    <span className="text-[11px] font-bold text-kutir-green uppercase tracking-wider">
+                    <span className="text-[11px] font-bold text-[#527563] uppercase tracking-wider">
                       Request ID: {selectedRequest.id}
                     </span>
-                    <h2 className="text-2xl font-black text-gray-900">
+                    <h2 className="text-2xl font-black text-[#24352F]">
                       {selectedRequest.category} SOS &bull; {selectedRequest.location.district}
                     </h2>
                   </div>
@@ -251,7 +251,7 @@ function TrackerContent() {
                 {/* Status Timeline Bar */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-xs font-bold text-gray-700">
-                    <span>Current Status: <strong className="text-kutir-green font-extrabold">{selectedRequest.status}</strong></span>
+                    <span>Current Status: <strong className="text-[#527563] font-extrabold">{selectedRequest.status}</strong></span>
                     <span>Step {Math.min(6, currentStepIndex + 1)} of 6</span>
                   </div>
 
@@ -264,13 +264,13 @@ function TrackerContent() {
                           <div
                             className={`h-2 rounded-full transition-all ${
                               isPassed
-                                ? 'bg-kutir-green'
+                                ? 'bg-[#527563]'
                                 : 'bg-gray-200'
                             } ${isCurrent ? 'ring-2 ring-kutir-mint ring-offset-1' : ''}`}
                           />
                           <span
                             className={`text-[9px] block leading-tight font-medium ${
-                              isPassed ? 'text-kutir-green font-bold' : 'text-gray-400'
+                              isPassed ? 'text-[#527563] font-bold' : 'text-gray-400'
                             }`}
                           >
                             {step}
@@ -285,17 +285,17 @@ function TrackerContent() {
                 {selectedRequest.assignedVolunteerName ? (
                   <div className="bg-kutir-mint/20 border border-kutir-green/20 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 rounded-2xl bg-kutir-green flex items-center justify-center text-white text-xl shadow-xs">
+                      <div className="w-12 h-12 rounded-2xl bg-[#527563] flex items-center justify-center text-white text-xl shadow-xs">
                         🚤
                       </div>
                       <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-kutir-green">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#527563]">
                           Assigned Field Responder
                         </span>
-                        <h4 className="text-sm font-bold text-gray-900">
+                        <h4 className="text-sm font-bold text-[#24352F]">
                           {selectedRequest.assignedVolunteerName}
                         </h4>
-                        <span className="text-xs text-gray-600">
+                        <span className="text-xs text-[#636E66]">
                           Unit: {selectedRequest.assignedTeam || 'Swiftwater Rescue Team'}
                         </span>
                       </div>
@@ -304,7 +304,7 @@ function TrackerContent() {
                     <div className="flex items-center gap-3">
                       <a
                         href={`tel:${selectedRequest.assignedVolunteerPhone}`}
-                        className="bg-kutir-green hover:bg-kutir-greenLight text-white px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition"
+                        className="bg-[#527563] hover:bg-[#527563]Light text-white px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition"
                       >
                         <Phone className="w-3.5 h-3.5" />
                         <span>Call Responder</span>
@@ -322,13 +322,13 @@ function TrackerContent() {
                 )}
 
                 {/* Evidence & Details */}
-                <div className="bg-gray-50 p-4 rounded-2xl space-y-2 text-xs text-gray-700">
+                <div className="bg-[#FAF8F4] p-4 rounded-2xl space-y-2 text-xs text-gray-700">
                   <div className="flex items-center justify-between font-bold text-gray-800">
                     <span>Citizen: {selectedRequest.citizenName} ({selectedRequest.citizenPhone})</span>
                     <span>People: {selectedRequest.affectedPeople} Persons</span>
                   </div>
-                  <p className="italic text-gray-600">"{selectedRequest.description}"</p>
-                  <p className="text-gray-500 font-mono text-[11px]">📍 {selectedRequest.location.address}</p>
+                  <p className="italic text-[#636E66]">"{selectedRequest.description}"</p>
+                  <p className="text-[#778078] font-mono text-[11px]">📍 {selectedRequest.location.address}</p>
 
                   {selectedRequest.evidenceUrls && selectedRequest.evidenceUrls.length > 0 && (
                     <div className="pt-2">
@@ -336,7 +336,7 @@ function TrackerContent() {
                       <img
                         src={selectedRequest.evidenceUrls[0]}
                         alt="Evidence"
-                        className="w-48 h-28 object-cover rounded-xl border border-gray-200"
+                        className="w-48 h-28 object-cover rounded-xl border border-[#E9E6DE]"
                       />
                     </div>
                   )}
@@ -362,10 +362,10 @@ function TrackerContent() {
               </div>
 
               {/* Mission Chat Box */}
-              <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-soft space-y-4">
-                <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-                  <h3 className="text-sm font-bold text-gray-900 flex items-center gap-2">
-                    <MessageSquare className="w-4 h-4 text-kutir-green" />
+              <div className="bg-white p-6 rounded-3xl border border-[#E9E6DE] shadow-soft space-y-4">
+                <div className="flex items-center justify-between border-b border-[#E9E6DE] pb-3">
+                  <h3 className="text-sm font-bold text-[#24352F] flex items-center gap-2">
+                    <MessageSquare className="w-4 h-4 text-[#527563]" />
                     <span>Citizen ↔ Volunteer Direct Messaging</span>
                   </h3>
                   <span className="text-[10px] text-gray-400">Encrypted Emergency Channel</span>
@@ -386,7 +386,7 @@ function TrackerContent() {
                           <div
                             className={`max-w-md px-3.5 py-2 rounded-2xl text-xs ${
                               isMe
-                                ? 'bg-kutir-green text-white rounded-br-none'
+                                ? 'bg-[#527563] text-white rounded-br-none'
                                 : 'bg-gray-100 text-gray-800 rounded-bl-none'
                             }`}
                           >
@@ -411,11 +411,11 @@ function TrackerContent() {
                     value={newMessage}
                     onChange={(e) => setNewMessage(e.target.value)}
                     placeholder="Type message to assigned team..."
-                    className="flex-1 bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-kutir-green"
+                    className="flex-1 bg-[#FAF8F4] border border-[#E9E6DE] rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-kutir-green"
                   />
                   <button
                     type="submit"
-                    className="bg-kutir-green hover:bg-kutir-greenLight text-white px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5"
+                    className="bg-[#527563] hover:bg-[#527563]Light text-white px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>Send</span>
@@ -424,8 +424,8 @@ function TrackerContent() {
               </div>
 
               {/* Citizen Feedback Form (Available on Completed or active) */}
-              <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-soft space-y-4">
-                <h3 className="text-sm font-bold text-gray-900 flex items-center gap-2">
+              <div className="bg-white p-6 rounded-3xl border border-[#E9E6DE] shadow-soft space-y-4">
+                <h3 className="text-sm font-bold text-[#24352F] flex items-center gap-2">
                   <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
                   <span>Citizen Service Feedback & Rating</span>
                 </h3>
@@ -451,7 +451,7 @@ function TrackerContent() {
                             className={`w-9 h-9 rounded-xl font-bold text-xs flex items-center justify-center border transition ${
                               rating >= s
                                 ? 'bg-amber-400 text-gray-950 border-amber-400 shadow-xs'
-                                : 'bg-gray-50 text-gray-400 border-gray-200'
+                                : 'bg-[#FAF8F4] text-gray-400 border-[#E9E6DE]'
                             }`}
                           >
                             ★ {s}
@@ -469,14 +469,14 @@ function TrackerContent() {
                         value={feedbackComment}
                         onChange={(e) => setFeedbackComment(e.target.value)}
                         placeholder="Did you receive food, medicine, or boat rescue safely?"
-                        className="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-kutir-green"
+                        className="w-full bg-[#FAF8F4] border border-[#E9E6DE] rounded-xl p-3 text-xs text-[#24352F] focus:outline-none focus:ring-2 focus:ring-kutir-green"
                         required
                       />
                     </div>
 
                     <button
                       type="submit"
-                      className="bg-kutir-green hover:bg-kutir-greenLight text-white font-bold text-xs px-5 py-2.5 rounded-xl transition"
+                      className="bg-[#527563] hover:bg-[#527563]Light text-white font-bold text-xs px-5 py-2.5 rounded-xl transition"
                     >
                       Submit Volunteer Feedback
                     </button>
@@ -485,7 +485,7 @@ function TrackerContent() {
               </div>
             </>
           ) : (
-            <div className="bg-white p-12 rounded-3xl border border-gray-100 text-center text-gray-500">
+            <div className="bg-white p-12 rounded-3xl border border-[#E9E6DE] text-center text-[#778078]">
               Select an emergency request from the left to inspect real-time progress.
             </div>
           )}
@@ -497,7 +497,7 @@ function TrackerContent() {
 
 export default function RequestTrackerPage() {
   return (
-    <React.Suspense fallback={<div className="p-12 text-center text-xs text-gray-500">Loading emergency status tracker...</div>}>
+    <React.Suspense fallback={<div className="p-12 text-center text-xs text-[#778078]">Loading emergency status tracker...</div>}>
       <TrackerContent />
     </React.Suspense>
   );
