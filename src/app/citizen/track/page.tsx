@@ -17,6 +17,8 @@ import {
   Shield,
   Navigation,
   AlertTriangle,
+  Share2,
+  MapPin,
 } from 'lucide-react';
 
 const STATUS_STEPS: RequestStatus[] = [
@@ -329,6 +331,30 @@ function TrackerContent() {
                   </div>
                   <p className="italic text-[#636E66]">"{selectedRequest.description}"</p>
                   <p className="text-[#778078] font-mono text-[11px]">📍 {selectedRequest.location.address}</p>
+
+                  {/* Google Maps Direction & WhatsApp Share */}
+                  <div className="flex flex-wrap items-center gap-2 pt-2">
+                    <a
+                      href={`https://www.google.com/maps/dir/?api=1&destination=${selectedRequest.location.lat},${selectedRequest.location.lng}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 bg-white hover:bg-[#E8EFE7] text-[#24352F] border border-[#E9E6DE] px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-colors"
+                    >
+                      <MapPin className="w-3.5 h-3.5 text-[#527563]" />
+                      <span>Open in Google Maps</span>
+                    </a>
+                    <a
+                      href={`https://wa.me/?text=${encodeURIComponent(
+                        `Last Hope Emergency SOS\nID: ${selectedRequest.id}\nType: ${selectedRequest.category} (${selectedRequest.finalPriority})\nPeople: ${selectedRequest.affectedPeople}\nStatus: ${selectedRequest.status}\nLocation: ${selectedRequest.location.address}, ${selectedRequest.location.district}\nMap: https://www.google.com/maps?q=${selectedRequest.location.lat},${selectedRequest.location.lng}`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 bg-[#EBF3ED] hover:bg-[#DCEBDF] text-[#2F5B3E] border border-[#CBE0D1] px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-colors"
+                    >
+                      <Share2 className="w-3.5 h-3.5" />
+                      <span>Share on WhatsApp</span>
+                    </a>
+                  </div>
 
                   {selectedRequest.evidenceUrls && selectedRequest.evidenceUrls.length > 0 && (
                     <div className="pt-2">

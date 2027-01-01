@@ -19,6 +19,9 @@ import {
   UserCheck,
   CheckCircle2,
   XCircle,
+  Download,
+  Printer,
+  MapPin,
 } from 'lucide-react';
 import { EmergencyRequest, Shelter, Hospital, ReliefResource, User } from '@/types';
 import { RouteGuard } from '@/components/auth/RouteGuard';
@@ -93,6 +96,39 @@ function AdminDashboardContent() {
   const activeMissions = requests.filter((r) => r.status === 'In Progress' || r.status === 'Volunteer Assigned');
   const availableVolunteers = volunteers.filter((v) => v.availability === 'Available' || v.availability === 'On Emergency Duty');
 
+  const handleExportCsv = () => {
+    const headers = ['ID', 'Category', 'Priority', 'Status', 'Affected People', 'District', 'Address', 'Citizen', 'Phone', 'Assigned Volunteer', 'Lat', 'Lng'];
+    const escapeCsv = (val: unknown) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+    const rows = requests.map((r) =>
+      [
+        r.id,
+        r.category,
+        r.finalPriority,
+        r.status,
+        r.affectedPeople,
+        r.location.district,
+        r.location.address,
+        r.citizenName,
+        r.citizenPhone,
+        r.assignedVolunteerName || 'Unassigned',
+        r.location.lat,
+        r.location.lng,
+      ]
+        .map(escapeCsv)
+        .join(',')
+    );
+    const csv = [headers.join(','), ...rows].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `last-hope-relief-report-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="min-h-screen bg-[#FAF8F4] text-[#24352F]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
@@ -133,6 +169,24 @@ function AdminDashboardContent() {
               <ShieldAlert className="w-3.5 h-3.5 text-[#D85B52]" />
               <span>Cyber Defense Hub</span>
             </Link>
+
+            <button
+              type="button"
+              onClick={handleExportCsv}
+              className="flex items-center gap-1.5 bg-[#E8EFE7] hover:bg-[#DCE7DA] text-[#24352F] border border-[#D4E0D2] font-semibold text-xs px-3.5 py-2.5 rounded-xl transition-colors"
+            >
+              <Download className="w-3.5 h-3.5 text-[#527563]" />
+              <span>Export CSV</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="flex items-center gap-1.5 bg-white hover:bg-[#F4F1EA] text-[#24352F] border border-[#E9E6DE] font-semibold text-xs px-3.5 py-2.5 rounded-xl transition-colors"
+            >
+              <Printer className="w-3.5 h-3.5 text-[#527563]" />
+              <span>PDF Report</span>
+            </button>
           </div>
         </div>
 
@@ -292,6 +346,15 @@ function AdminDashboardContent() {
                   <p className="text-[#636E66]">
                     Severity: {selectedReqForAssign.finalPriority} &bull; {selectedReqForAssign.affectedPeople} victims
                   </p>
+                  <a
+                    href={`https://www.google.com/maps/dir/?api=1&destination=${selectedReqForAssign.location.lat},${selectedReqForAssign.location.lng}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 mt-2 bg-white hover:bg-[#E8EFE7] text-[#24352F] border border-[#E9E6DE] px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors"
+                  >
+                    <MapPin className="w-3.5 h-3.5 text-[#527563]" />
+                    <span>Open in Google Maps</span>
+                  </a>
                 </div>
 
                 <h4 className="text-xs font-semibold text-[#24352F]">Recommended Responders:</h4>

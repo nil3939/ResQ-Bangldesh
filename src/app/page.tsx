@@ -30,6 +30,7 @@ import {
 } from 'lucide-react';
 import { EmergencyRequest, Shelter, Hospital, ReliefResource } from '@/types';
 import AiMedicalDoctorAssistant from '@/components/medical/AiMedicalDoctorAssistant';
+import { LiveWeatherWidget } from '@/components/weather/LiveWeatherWidget';
 
 export default function HomePage() {
   const { currentUser, selectedDistrict } = useApp();
@@ -414,6 +415,11 @@ export default function HomePage() {
         </div>
 
         <AiMedicalDoctorAssistant />
+      </section>
+
+      {/* ================= LIVE WEATHER & STORM ADVISORY (OPEN-METEO FREE) ================= */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <LiveWeatherWidget />
       </section>
 
       {/* ================= 5. LIVE GIS DISASTER MAP SECTION ================= */}

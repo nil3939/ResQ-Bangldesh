@@ -839,6 +839,16 @@ export default function DonatePage() {
                 <Download className="w-3.5 h-3.5" />
                 Print / Save Receipt
               </button>
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(
+                  `Last Hope Relief Donation Receipt\nAmount: BDT ${receiptModal.amount.toLocaleString()}\nFund: ${receiptModal.focusArea}\nTXN ID: ${receiptModal.transactionId}\nVerify on https://last-hope-bd.vercel.app/donate`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-2.5 px-3 bg-[#EBF3ED] hover:bg-[#DCEBDF] text-[#2F5B3E] border border-[#CBE0D1] rounded-xl font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
+              >
+                Share
+              </a>
               <button
                 type="button"
                 onClick={() => setReceiptModal(null)}

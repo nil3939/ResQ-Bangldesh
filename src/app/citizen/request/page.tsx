@@ -57,6 +57,29 @@ function RequestFormContent() {
 
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [successId, setSuccessId] = useState<string | null>(null);
+  const [gpsLoading, setGpsLoading] = useState<boolean>(false);
+
+  const handleUseCurrentLocation = () => {
+    if (typeof navigator === 'undefined' || !navigator.geolocation) {
+      alert('GPS location is not supported by your browser.');
+      return;
+    }
+    setGpsLoading(true);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const lat = Number(pos.coords.latitude.toFixed(5));
+        const lng = Number(pos.coords.longitude.toFixed(5));
+        setCoordinates({ lat, lng });
+        setAddress(`Live GPS: ${lat}, ${lng} (${district})`);
+        setGpsLoading(false);
+      },
+      () => {
+        alert('Could not access GPS location. Please allow location permission or pin on the map.');
+        setGpsLoading(false);
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  };
 
   // Auto-run AI triage when key fields change
   const triggerAiTriage = async () => {
@@ -272,9 +295,20 @@ function RequestFormContent() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">
-                Detailed Location / Landmark
-              </label>
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <label className="block text-xs font-bold text-gray-700">
+                  Detailed Location / Landmark
+                </label>
+                <button
+                  type="button"
+                  onClick={handleUseCurrentLocation}
+                  disabled={gpsLoading}
+                  className="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-[#E8EFE7] hover:bg-[#DCE7DA] text-[#24352F] border border-[#D4E0D2] px-2.5 py-1 rounded-lg transition-colors disabled:opacity-60"
+                >
+                  <MapPin className="w-3.5 h-3.5 text-[#527563]" />
+                  <span>{gpsLoading ? 'Getting GPS...' : 'Use My Current Location'}</span>
+                </button>
+              </div>
               <input
                 type="text"
                 value={address}
