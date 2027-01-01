@@ -306,7 +306,7 @@ function TrackerContent() {
                     <div className="flex items-center gap-3">
                       <a
                         href={`tel:${selectedRequest.assignedVolunteerPhone}`}
-                        className="bg-[#527563] hover:bg-[#527563]Light text-white px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition"
+                        className="bg-[#527563] hover:bg-[#436152] text-white px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition"
                       >
                         <Phone className="w-3.5 h-3.5" />
                         <span>Call Responder</span>
@@ -441,7 +441,7 @@ function TrackerContent() {
                   />
                   <button
                     type="submit"
-                    className="bg-[#527563] hover:bg-[#527563]Light text-white px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5"
+                    className="bg-[#527563] hover:bg-[#436152] text-white px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>Send</span>
@@ -502,7 +502,7 @@ function TrackerContent() {
 
                     <button
                       type="submit"
-                      className="bg-[#527563] hover:bg-[#527563]Light text-white font-bold text-xs px-5 py-2.5 rounded-xl transition"
+                      className="bg-[#527563] hover:bg-[#436152] text-white font-bold text-xs px-5 py-2.5 rounded-xl transition"
                     >
                       Submit Volunteer Feedback
                     </button>

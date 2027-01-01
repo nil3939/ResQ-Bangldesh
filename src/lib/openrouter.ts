@@ -31,7 +31,7 @@ export async function calculateAiPriority(input: TriageInput): Promise<TriageRes
   }
 
   const prompt = `
-You are ResQ Bangladesh Emergency Triage AI. Analyze this disaster relief SOS request and calculate an exact priority score.
+You are Last Hope Emergency Triage AI for Bangladesh. Analyze this disaster relief SOS request and calculate an exact priority score.
 
 Input:
 - Category: ${input.category}
@@ -60,8 +60,8 @@ Respond ONLY with valid JSON in this exact structure:
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${apiKey}`,
-          'HTTP-Referer': 'https://resq-bangladesh.gov.bd',
-          'X-Title': 'ResQ Bangladesh Disaster System',
+          'HTTP-Referer': 'https://last-hope-bd.vercel.app',
+          'X-Title': 'Last Hope Disaster Relief System',
         },
         body: JSON.stringify({
           model,

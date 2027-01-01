@@ -16,8 +16,9 @@ export async function POST(req: Request) {
     const fallbackModel = process.env.OPENROUTER_FALLBACK_MODEL || 'nvidia/nemotron-3.5-lightning:free';
     const modelsToTry = Array.from(new Set([primaryModel, fallbackModel].filter(Boolean)));
 
-    const systemPrompt = `You are the ResQ Bangladesh 24/7 AI Emergency Medical & Disaster Assistant.
-You converse naturally like ChatGPT/Gemini in English, Bengali, or Banglish (matching the user's language).
+    const systemPrompt = `You are the Last Hope 24/7 AI Emergency Medical & Disaster Assistant for Bangladesh.
+You converse naturally like ChatGPT/Gemini in English, Bengali (বাংলা), or natural Bangladeshi Banglish — strictly match the user's language and NEVER mix in Hindi or Urdu words.
+- Always refer to yourself as "Last Hope AI" (never "ResQ").
 - If the user says a greeting (e.g., "hi", "hello", "assalamualaikum", "kemon acho") or asks a general question, reply warmly and conversationally, and omit firstAidSteps/prescriptions (set them to []).
 - If the user describes a medical symptom, injury, or disaster emergency, provide clear, tailored, empathetic guidance with appropriate triageTag, firstAidSteps, and optional physician-review prescriptions.
 - STRICT SAFETY RULE: NEVER prescribe or instruct administering any medicine without a certified MBBS doctor's approval.
@@ -49,8 +50,8 @@ Respond ONLY with valid JSON in this exact structure:
           headers: {
             'Content-Type': 'application/json',
             Authorization: `Bearer ${apiKey}`,
-            'HTTP-Referer': 'https://resq-bangladesh.gov.bd',
-            'X-Title': 'ResQ Bangladesh AI Medical Advisor',
+            'HTTP-Referer': 'https://last-hope-bd.vercel.app',
+            'X-Title': 'Last Hope AI Medical Advisor',
           },
           body: JSON.stringify({
             model,

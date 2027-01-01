@@ -50,7 +50,7 @@ export default function AiMedicalDoctorAssistant() {
     {
       id: 'msg-1',
       sender: 'ai',
-      text: 'Hello, I am the ResQ 24/7 AI Emergency Medical Advisor. I provide real-time first-aid guidance, symptom triage, and medical decision support for field emergency conditions. IMPORTANT: I provide guidance only — no medication should ever be administered without a certified medical doctor’s permission and supervision.',
+      text: 'Hello, I am the Last Hope 24/7 AI Emergency Medical Advisor. I provide real-time first-aid guidance, symptom triage, and medical decision support for field emergency conditions. IMPORTANT: I provide guidance only — no medication should ever be administered without a certified medical doctor’s permission and supervision.',
       timestamp: 'Just now',
       triageTag: 'STABLE_GREEN',
       topicLabel: 'Emergency First-Aid Support'
